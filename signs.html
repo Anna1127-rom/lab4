@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дорожные знаки</title>
+    
+    <!-- Подключение библиотек jQuery -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    
+    <!-- Стили для подсказок -->
+    <style>
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip .ui-tooltip {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 1;
+        }
+        
+        /* Дополнительные стили для страницы */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        p {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        img {
+            width: 120px;
+            height: 120px;
+            margin: 10px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        img:hover {
+            transform: scale(1.05);
+            border-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h1>Дорожные знаки</h1>
+    
+    <!-- Первый параграф с 5 изображениями -->
+    <p>
+        <img src="img/signs/stop.png" alt="Знак СТОП" class="tooltip" data-hint="Знак 2.5 'Движение без остановки запрещено'">
+        <img src="img/signs/parking.png" alt="Знак парковки" class="tooltip" data-hint="Знак 6.4 'Парковка (парковочное место)'">
+        <img src="img/signs/main_road.png" alt="Знак главной дороги" class="tooltip" data-hint="Знак 2.1 'Главная дорога'">
+        <img src="img/signs/pedestrian_crossing.png" alt="Знак пешеходного перехода" class="tooltip" data-hint="Знак 5.19.1 'Пешеходный переход'">
+        <img src="img/signs/no_entry.png" alt="Знак въезда запрещен" class="tooltip" data-hint="Знак 3.1 'Въезд запрещен'">
+    </p>
+    
+    <!-- Второй параграф с 5 изображениями -->
+    <p>
+        <img src="img/signs/speed_limit.png" alt="Знак ограничения скорости" class="tooltip" data-hint="Знак 3.24 'Ограничение максимальной скорости'">
+        <img src="img/signs/no_overtaking.png" alt="Знак обгона запрещен" class="tooltip" data-hint="Знак 3.20 'Обгон запрещен'">
+        <img src="img/signs/roundabout.png" alt="Знак кругового движения" class="tooltip" data-hint="Знак 4.3 'Круговое движение'">
+        <img src="img/signs/hospital.png" alt="Знак пункта медицинской помощи" class="tooltip" data-hint="Знак 7.1 'Пункт медицинской помощи'">
+        <img src="img/signs/dangerous_turn.png" alt="Знак опасного поворота" class="tooltip" data-hint="Знак 1.11.1 'Опасный поворот направо'">
+    </p>
+    
+    <!-- Третий параграф с 5 изображениями -->
+    <p>
+        <img src="img/signs/children.png" alt="Знак осторожно дети" class="tooltip" data-hint="Знак 1.23 'Дети'">
+        <img src="img/signs/road_works.png" alt="Знак дорожных работ" class="tooltip" data-hint="Знак 1.25 'Дорожные работы'">
+        <img src="img/signs/no_stopping.png" alt="Знак остановка запрещена" class="tooltip" data-hint="Знак 3.27 'Остановка запрещена'">
+        <img src="img/signs/give_way.png" alt="Знак уступите дорогу" class="tooltip" data-hint="Знак 2.4 'Уступите дорогу'">
+        <img src="img/signs/bus_stop.png" alt="Знак остановка автобуса" class="tooltip" data-hint="Знак 5.16 'Место остановки автобуса и (или) троллейбуса'">
+    </p>
+    
+    <!-- Четвертый параграф с 5 изображениями -->
+    <p>
+        <img src="img/signs/traffic_light.png" alt="Знак светофорное регулирование" class="tooltip" data-hint="Знак 1.8 'Светофорное регулирование'">
+        <img src="img/signs/wild_animals.png" alt="Знак дикие животные" class="tooltip" data-hint="Знак 1.27 'Дикие животные'">
+        <img src="img/signs/no_left_turn.png" alt="Знак поворот налево запрещен" class="tooltip" data-hint="Знак 3.18.2 'Поворот налево запрещен'">
+        <img src="img/signs/railway_crossing.png" alt="Знак железнодорожный переезд" class="tooltip" data-hint="Знак 1.1 'Железнодорожный переезд со шлагбаумом'">
+        <img src="img/signs/one_way.png" alt="Знак дорога с односторонним движением" class="tooltip" data-hint="Знак 5.5 'Дорога с односторонним движением'">
+    </p>
+    
+    <!-- Пятый параграф с 5 изображениями (если нужно меньше, удалите лишние) -->
+    <p>
+        <img src="img/signs/dead_end.png" alt="Знак тупик" class="tooltip" data-hint="Знак 5.4.1 'Тупик'">
+        <img src="img/signs/bike_path.png" alt="Знак велосипедная дорожка" class="tooltip" data-hint="Знак 4.4.1 'Велосипедная дорожка'">
+        <img src="img/signs/no_parking.png" alt="Знак стоянка запрещена" class="tooltip" data-hint="Знак 3.28 'Стоянка запрещена'">
+        <img src="img/signs/residential_area.png" alt="Знак жилая зона" class="tooltip" data-hint="Знак 5.21 'Жилая зона'">
+        <img src="img/signs/slippery_road.png" alt="Знак скользкая дорога" class="tooltip" data-hint="Знак 1.15 'Скользкая дорога'">
+    </p>
+    
+    <!-- JavaScript для подсказок -->
+    <script>
+        $(function () {
+            $(document).tooltip({
+                items: "img",
+                content: function () {
+                    var $element = $(this);
+                    if ($element.is("img")) {
+                        return $element.data('hint');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

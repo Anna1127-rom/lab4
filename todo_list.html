@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список дел - Мини-проект</title>
+    <!-- Подключение Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключение Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *,
+        *:before,
+        *:after{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновое изображение */
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.7);
+            z-index: -1;
+        }
+
+        .container{
+            width: 50%;
+            top: 50%;
+            left: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            min-width: 450px;
+            max-width: 600px;
+            position: absolute;
+            min-height: 500px;
+            transform: translate(-50%,-50%);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .container header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .container header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .container header .subtitle {
+            font-weight: 300;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        #newtask{
+            position: relative;
+            padding: 30px 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        #newtask input{
+            width: 85%;
+            height: 50px;
+            padding: 15px;
+            color: #333;
+            font-weight: 500;
+            position: relative;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+
+        #newtask input:focus{
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        #newtask input::placeholder {
+            color: #aaa;
+        }
+
+        #newtask button{
+            position: relative;
+            float: right;
+            font-weight: 600;
+            font-size: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            outline: none;
+            width: 60px;
+            height: 50px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        #newtask button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        #newtask button:active {
+            transform: translateY(0);
+        }
+
+        #tasks{
+            border-radius: 10px;
+            width: 100%;
+            position: relative;
+            background-color: transparent;
+            padding: 25px 20px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        #tasks::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #tasks::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        #tasks::-webkit-scrollbar-thumb {
+            background: #764ba2;
+            border-radius: 10px;
+        }
+
+        .task-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .task-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .task-placeholder .hint {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #aaa;
+        }
+
+        .task{
+            border-radius: 12px;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #eaeaea;
+            cursor: pointer;
+            background-color: white;
+            height: 60px;
+            margin-bottom: 12px;
+            padding: 0 15px;
+            display: flex;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .task:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #d1c4e9;
+        }
+
+        .task.completed {
+            background-color: #f0f9ff;
+            border-color: #bbdefb;
+            opacity: 0.8;
+        }
+
+        .task.completed span {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .task span{
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #333;
+            flex-grow: 1;
+            padding-left: 10px;
+        }
+
+        .task button{
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            height: 40px;
+            width: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(238, 90, 82, 0.3);
+        }
+
+        .task button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(238, 90, 82, 0.4);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-count {
+            display: block;
+            font-size: 28px;
+            font-weight: 600;
+            color: #764ba2;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        footer {
+            padding: 15px 20px;
+            text-align: center;
+            background-color: #f1f3f5;
+            border-radius: 0 0 20px 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        footer .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                min-width: 320px;
+                max-width: 400px;
+            }
+            
+            .container header h1 {
+                font-size: 24px;
+            }
+            
+            #newtask input {
+                width: 80%;
+            }
+            
+            #newtask button {
+                width: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновое изображение -->
+    <div class="background-image"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> Мой список дел</h1>
+            <p class="subtitle">Добавляйте задачи и следите за выполнением</p>
+        </header>
+        
+        <div id="newtask">
+            <input type="text" placeholder="Что нужно сделать?">
+            <button id="push" title="Добавить задачу">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <div id="tasks">
+            <!-- Задачи будут добавляться сюда -->
+            <div class="task-placeholder">
+                <p><i class="fas fa-clipboard-list"></i> Ваши задачи появятся здесь</p>
+                <p class="hint">Добавьте первую задачу с помощью поля выше</p>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-count" id="total-tasks">0</span>
+                <span class="stat-label">Всего задач</span>
+            </div>
+            <div class="stat">
+                <span class="stat-count" id="completed-tasks">0</span>
+                <span class="stat-label">Выполнено</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Мини-проект: Список дел</p>
+            <p class="hint">Нажмите на задачу, чтобы отметить как выполненную</p>
+        </footer>
+    </div>
+
+    <script>
+        window.onload = function(){ 
+            // Обновление статистики
+            function updateStats() {
+                const tasks = document.querySelectorAll('.task');
+                const completedTasks = document.querySelectorAll('.task.completed');
+                
+                document.getElementById('total-tasks').textContent = tasks.length;
+                document.getElementById('completed-tasks').textContent = completedTasks.length;
+                
+                // Скрываем плейсхолдер, если есть задачи
+                const placeholder = document.querySelector('.task-placeholder');
+                if (placeholder && tasks.length > 0) {
+                    placeholder.style.display = 'none';
+                } else if (placeholder) {
+                    placeholder.style.display = 'block';
+                }
+            }
+            
+            // Добавление задачи
+            document.querySelector('#push').onclick = function(){
+                const input = document.querySelector('#newtask input');
+                
+                if(input.value.length == 0){
+                    alert("Пожалуйста, введите описание задачи!");
+                    return;
+                }
+
+                // Удаляем плейсхолдер
+                const placeholder = document.querySelector('.task-placeholder');
+                if (placeholder) {
+                    placeholder.style.display = 'none';
+                }
+
+                // Создаем новую задачу
+                const taskDiv = document.createElement('div');
+                taskDiv.className = 'task';
+                taskDiv.innerHTML = `
+                    <span id="taskname">${input.value}</span>
+                    <button class="delete" title="Удалить задачу">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                `;
+
+                // Добавляем задачу
+                document.querySelector('#tasks').appendChild(taskDiv);
+                
+                // Очищаем поле ввода
+                input.value = '';
+                
+                // Добавляем обработчик клика для отметки выполнения
+                taskDiv.onclick = function(e) {
+                    if (!e.target.closest('.delete')) {
+                        this.classList.toggle('completed');
+                        updateStats();
+                    }
+                };
+                
+                // Добавляем обработчик удаления
+                const deleteBtn = taskDiv.querySelector('.delete');
+                deleteBtn.onclick = function(e) {
+                    e.stopPropagation(); // Предотвращаем всплытие
+                    this.parentNode.remove();
+                    updateStats();
+                };
+                
+                // Обновляем статистику
+                updateStats();
+            }
+            
+            // Добавляем возможность добавления задачи по нажатию Enter
+            document.querySelector('#newtask input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.querySelector('#push').click();
+                }
+            });
+            
+            // Инициализируем статистику
+            updateStats();
+        }
+    </script>
+</body>
+</html>
